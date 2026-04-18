@@ -1,9 +1,9 @@
 /*paleta de colores nuestras */
 :root {
     /* Paleta de colores */
-    --primary-color: #ffffff;    /* Blanco principal */
+    --primary-color: #000000;    /* Blanco principal */
     --primary-hover: #0d1e30;    /*pasar mouse x encima*/
-    --secondary-color: #beacac;  /* Rojo para botones/acciones importantes */
+    --secondary-color: #1f0808;  /* Rojo para botones/acciones importantes */
     --bg-dark: #121212;         /* Fondo de la app */
     --bg-card: #1e1e1e;         /* Fondo de tarjetas/formularios */
     --text-main: #ffffff;
