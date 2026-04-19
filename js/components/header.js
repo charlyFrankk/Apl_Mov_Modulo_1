@@ -52,6 +52,11 @@ export const Header = () => {
         if (e.target.className === 'fast-search-button') {
             const category = e.target.getAttribute('data-category');
             const searchResultSection = document.getElementsByClassName('search-result-section')[0];
+            const categoryTitle = document.querySelector(
+                ".search-result-section .category-title"
+            );
+            categoryTitle.textContent = "Resultados de la busqueda";
+            categoryTitle.appendChild(document.createElement('small')).textContent = '';
             const hint = searchResultSection.querySelector('.category-title small');
             hint.textContent = ` - "${category}"`;
             searchResultSection.style.display = 'block';
@@ -68,6 +73,7 @@ export const Header = () => {
                 ".search-result-section .category-title"
             );
             categoryTitle.textContent = "Historial de busquedas";
+            categoryTitle.appendChild(document.createElement('small')).textContent = '';
             searchResultSection.style.display = 'block';
             const movies = await storage.get('CFMovieQuest_searchHistory');
             const moviesDetails = await getHistorialMoviesDetails(movies);
