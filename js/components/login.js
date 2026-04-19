@@ -24,7 +24,7 @@ export function renderLogin() {
             const usernameInput = document.getElementById('username').value;
 
             // Guardamos usando el Handler
-            storage.save('unaj_user', { 
+            storage.save('CFMovieQuest_user', { 
                 name: usernameInput, 
                 loggedIn: true 
             });

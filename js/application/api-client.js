@@ -1,4 +1,4 @@
-import { API_KEY, BASE_URL } from "./config.example.js";
+import { API_KEY, BASE_URL } from "./config.js";
 
 export const fetchFromTMDB = async (endpoint, params = "") => {
   try {

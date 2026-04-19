@@ -78,6 +78,15 @@ body {
     cursor: pointer;
 }
 
+.logo-image {
+    width: 200px;
+    height: auto;
+}
+
+#logo {
+    cursor: pointer;
+}
+
 /* 1. El contenedor que tiene el display flex */
 .movies-carousel {
     display: flex; /*ponemos las peliculas en fila una al lado de la otra*/

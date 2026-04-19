@@ -1,3 +1,5 @@
+import { saveVisit } from "../application/storage-handler.js";
+import { MovieDetails } from "./movie-details.js";
 
 export function createMovieCard(movie) {
     const card = document.createElement('div');
@@ -14,13 +16,19 @@ export function createMovieCard(movie) {
         </div>
 
         <div class="movie-card__info">
-            <p class="movie-card__duration">${movie.duration}</p>
+            <p class="movie-card__title">${movie.title}</p>
             <p class="movie-card__year">${movie.year}</p>
         </div>
     `;
 
-    card.addEventListener('click', () => {
-        console.log("Abrir detalle de:", movie.title);
+    card.addEventListener('click', async () => {
+        const movieDetails = await MovieDetails(movie);
+        const mainElement = document.querySelector('main');
+        if (mainElement) {
+            saveVisit(movie.id);
+            mainElement.innerHTML = '';
+            mainElement.appendChild(movieDetails);
+        }
     });
 
     return card;
