@@ -1,17 +1,18 @@
 import { createMovieCard } from './movie-card.js';
-import { getPopularMovies, getNowPlayingMovies } from '../application/movie-service.js';
-
+import { getPopularMovies, getNowPlayingMovies, getMovieDetails } from '../application/movie-service.js';
+import { fillCarousel } from '../application/helpers.js';
 
 export function renderMainStructure() {
     const mainElement = document.querySelector('main');
     if (mainElement) {
         mainElement.innerHTML = `
-           <section class="search-section">
-                <h2 class="section-title">Base de películas</h2>
-                <div class="container-busqueda">
-                    <input type="text" id="search-input" placeholder="Buscar película...">
-                    <button id="search-button">Buscar</button>
-                </div>
+            <section class="search-result-section" style="display:none;">
+                <h3 class="category-title">Resultados de la busqueda</h3>
+                <div id="search-result-carousel" class="movies-carousel"></div>
+            </section>
+            <section class="movies-section">
+                <h3 class="category-title">Mis Peliculas Favoritas</h3>
+                <div id="favorites-carousel" class="movies-carousel"></div>
             </section>
             <!-- aca charly creas una tira dinamica. desde acá -->
             <section class="movies-section">
@@ -35,23 +36,33 @@ export const Main = async () => {
         getPopularMovies(),
         getNowPlayingMovies()
     ]);
+    
+    const favoritesMovies = await getFavoriteMoviesDetails();
+
 // 3. Llenamos los carruseles
-    fillCarousel('popular-carousel', popularMovies);
-    fillCarousel('now-playing-carousel', nowPlaying);
+    await fillCarousel('favorites-carousel', favoritesMovies);
+    await fillCarousel('popular-carousel', popularMovies);
+    await fillCarousel('now-playing-carousel', nowPlaying);
 };
-function fillCarousel(containerId, movies) {
-    const container = document.getElementById(containerId);
-    if (container && movies) {
-        movies.forEach(movie => {
-            // Adapto el objeto de Charly a lo que espera  createMovieCard
-            const movieData = {
-                title: movie.title,
-                year: movie.release_date ? movie.release_date.split('-')[0] : 'N/A',
-                duration: "Ver detalle", // TMDB no manda duración en el listado
-                posterUrl: `https://image.tmdb.org/t/p/w500${movie.poster_path}`,
-                rating: `⭐ ${movie.vote_average.toFixed(1)}`
-            };
-            container.appendChild(createMovieCard(movieData));
-        });
-    }
-}
+
+const readFavorites = () => {
+  try {
+    const stored = localStorage.getItem("CFMovieQuest_favoritesMovies");
+    return stored ? JSON.parse(stored) : [];
+  } catch (error) {
+    console.error("Error al leer favoritos:", error);
+    return [];
+  }
+};
+
+export const getFavoriteMoviesDetails = async () => {
+  const favorites = readFavorites();
+  const movies = await Promise.all(
+    favorites.map(fav => getMovieDetails(fav.id))
+  );
+
+  return movies.map((movie, index) => ({
+    ...movie,
+    ...favorites[index]
+  }));
+};
