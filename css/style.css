@@ -79,7 +79,7 @@ body {
 }
 
 /* 1. El contenedor que tiene el display flex */
-#dynamic-grid.movies-carousel {
+.movies-carousel {
     display: flex; /*ponemos las peliculas en fila una al lado de la otra*/
     flex-direction: row;      /* obligo a que sea fila */
     flex-wrap: nowrap;      /* ¡CLAVE! Prohibimos que las peliculas bajen a la siguiente fila */

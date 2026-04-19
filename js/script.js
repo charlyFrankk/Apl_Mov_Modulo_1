@@ -59,10 +59,5 @@ function checkAuth() {
 // Escuchamos el evento de login exitoso
 window.addEventListener('userLoginSuccess', checkAuth);
 
-<<<<<<< HEAD
-// EJECUCIÓN INICIAL
-checkAuth();
-=======
 // EJECUCIÓN INICIAL: Esto es lo que faltaba para que arranque
 checkAuth();
->>>>>>> origin/main
