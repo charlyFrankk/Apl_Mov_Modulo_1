@@ -15,6 +15,13 @@
     --font-title: 'Orbitron', sans-serif; /* Muy bueno para temática cine/tech */
 }
 /* MOBILE FIRST - Base styles for mobile */
+html {
+  font-size: 62.5%;
+  /*Como 62.5% de 16px da 10px:
+    1rem = 10px
+    1.6rem = 16px
+    2.4rem = 24px */
+}
 body {
     margin: 0;
     padding: 0;
@@ -69,6 +76,66 @@ body {
     border-radius: 4px;
     font-weight: bold;
     cursor: pointer;
+}
+
+/* 1. El contenedor que tiene el display flex */
+#dynamic-grid.movies-carousel {
+    display: flex; /*ponemos las peliculas en fila una al lado de la otra*/
+    flex-direction: row;      /* obligo a que sea fila */
+    flex-wrap: nowrap;      /* ¡CLAVE! Prohibimos que las peliculas bajen a la siguiente fila */
+
+    /* El truco: le damos un ancho máximo y permitimos scroll */
+    width: 100vw;               /* Ocupa el ancho de la ventana */
+    max-width: 100%;
+
+    overflow-x: scroll !important; /* Habilita el scroll horizontal */
+    overflow-y: hidden;     /* Evita saltos verticales */
+    gap: 1.2rem;
+    padding: 1.5rem;
+    width: 100% ; 
+    box-sizing: border-box; /* Importante para que el padding no sume ancho */
+    scroll-behavior: smooth; /* Para que el deslizamiento sea suave */
+    scrollbar-width: none;  /* Oculta la barra en Firefox */
+    /* Para que sea suave en móviles */
+    -webkit-overflow-scrolling: touch;
+}
+/* Ocultar barra de scroll en Chrome y Safari para que parezca una App */
+.movies-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+/* 2. La Card (El molde que creamos en movie-card.js) */
+.movie-card {
+    flex: 0 0 14rem; /* Cada tarjeta ocupa un ancho fijo */
+    width: 14rem;            /* Reforzamos el ancho */
+    background: var(--bg-card);
+    border-radius: 0.8rem;
+    overflow: hidden;  /* Para que las imágenes no sobresalgan */
+    transition: transform 0.3s ease; /* Quitamos el ';' que sobraba antes de ease */
+    border: 1px solid #333; /* Agrega un borde oscuro para resaltar las tarjetas */
+    color: var(--text-main);
+    cursor: pointer; /* Cambia el cursor para indicar que es interactivo */
+}
+.movie-card:hover {
+    transform: scale(1.08); /* Efecto Netflix al pasar el mouse */
+    z-index: 10;
+}
+
+/* 3. La imagen dentro de la card */
+.movie-card__poster img {
+    width: 100%;
+    height: 20rem  ; /* Altura fija para uniformidad */
+    display: block;
+    object-fit: cover;      /* Evita que la imagen  se estire feo */
+}
+/* 4. Estilo de los textos */
+.movie-card__info {
+    padding: 0.8rem;
+}
+
+.movie-card__rating {
+    color: #f1c40f; /* Color dorado para la estrella */
+    font-weight: bold;
 }
 /* TABLET STYLES - 768px and up */
 @media screen and (min-width: 768px) {
