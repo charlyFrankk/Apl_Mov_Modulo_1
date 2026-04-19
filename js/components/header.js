@@ -2,6 +2,7 @@ import { searchMovies, searchMoviesByGenre } from "../application/movie-service.
 import { storage } from "../application/storage-handler.js";
 import { createMovieCard } from "./movie-card.js";
 import { fillCarousel } from "../application/helpers.js";
+import { getMovieDetails } from "../application/movie-service.js";
 
 export const Header = () => {
     const userData = storage.get('CFMovieQuest_user');
@@ -11,7 +12,7 @@ export const Header = () => {
         headerContainer.style.display = 'grid';
     }
     headerContainer.innerHTML =
-    `
+        `
     <div class="logo" id="logo">
     <img src="../assets/logo.jpg" alt="Logo de la aplicación" class="logo-image">
     </div>
@@ -43,7 +44,7 @@ export const Header = () => {
         <button class="fast-search-button" data-category="Misterio">Misterio</button>
         <button class="fast-search-button" data-category="Romance">Romance</button>
         <button class="fast-search-button" data-category="Ciencia ficción">Ciencia ficción</button>
-        <button class="fast-search-button" data-category="Suspenso">Suspenso</button>
+        <button class="fast-search-button" data-category="Suspense">Suspenso</button>
     </div>
     `;
 
@@ -51,22 +52,62 @@ export const Header = () => {
         if (e.target.className === 'fast-search-button') {
             const category = e.target.getAttribute('data-category');
             const searchResultSection = document.getElementsByClassName('search-result-section')[0];
+            const hint = searchResultSection.querySelector('.category-title small');
+            hint.textContent = ` - "${category}"`;
             searchResultSection.style.display = 'block';
             const movies = await searchMoviesByGenre(category);
             fillCarousel('search-result-carousel', movies);
         }
     });
 
+    headerContainer.addEventListener('click', async (e) => {
+        if (e.target.id === 'historial-button') {
+            const category = e.target.getAttribute('data-category');
+            const searchResultSection = document.getElementsByClassName('search-result-section')[0];
+            const categoryTitle = document.querySelector(
+                ".search-result-section .category-title"
+            );
+            categoryTitle.textContent = "Historial de busquedas";
+            searchResultSection.style.display = 'block';
+            const movies = await storage.get('CFMovieQuest_searchHistory');
+            const moviesDetails = await getHistorialMoviesDetails(movies);
+            fillCarousel('search-result-carousel', moviesDetails);
+        }
+    });
+
     headerContainer.querySelector('#search-button').addEventListener('click', async () => {
         const query = headerContainer.querySelector('#search-input').value;
         if (query.trim() !== '') {
-            
             const searchResultSection = document.getElementsByClassName('search-result-section')[0];
+            const hint = searchResultSection.querySelector('.category-title small');
+            hint.textContent = ` - "${query}"`;
             searchResultSection.style.display = 'block';
             const movies = await searchMovies(query);
             fillCarousel('search-result-carousel', movies);
         }
     });
+
+    const readHistorial = () => {
+      try {
+        const stored = localStorage.getItem("CFMovieQuest_historicMovies");
+        return stored ? JSON.parse(stored) : [];
+      } catch (error) {
+        console.error("Error al leer historial:", error);
+        return [];
+      }
+    };
+    
+    const getHistorialMoviesDetails = async () => {
+      const historial = readHistorial();
+      const movies = await Promise.all(
+        historial.map(hist => getMovieDetails(hist.id))
+      );
+    
+      return movies.map((movie, index) => ({
+        ...movie,
+        ...historial[index]
+      }));
+    };
 
     return headerContainer;
 }

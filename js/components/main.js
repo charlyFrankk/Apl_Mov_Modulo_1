@@ -7,7 +7,7 @@ export function renderMainStructure() {
     if (mainElement) {
         mainElement.innerHTML = `
             <section class="search-result-section" style="display:none;">
-                <h3 class="category-title">Resultados de la busqueda</h3>
+                <h3 class="category-title">Resultados de la busqueda <small></small></h3>
                 <div id="search-result-carousel" class="movies-carousel"></div>
             </section>
             <section class="movies-section">
