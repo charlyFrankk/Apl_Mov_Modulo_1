@@ -31,7 +31,7 @@ export const getWatchProviders = async (movieId) => {
 };
 
 export const searchMovies = async (query, page = 1) => {
-  const movies = await fetchFromTMDB("/search/movie", `?query=${encodeURIComponent(query)}&page=${page}`);
+  const movies = await fetchFromTMDB("/search/movie", `?language=es-ES&query=${encodeURIComponent(query)}&page=${page}`);
   return movies ? movies.results : null;
 };
 

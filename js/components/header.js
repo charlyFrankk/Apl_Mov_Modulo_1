@@ -57,5 +57,16 @@ export const Header = () => {
         }
     });
 
+    headerContainer.querySelector('#search-button').addEventListener('click', async () => {
+        const query = headerContainer.querySelector('#search-input').value;
+        if (query.trim() !== '') {
+            
+            const searchResultSection = document.getElementsByClassName('search-result-section')[0];
+            searchResultSection.style.display = 'block';
+            const movies = await searchMovies(query);
+            fillCarousel('search-result-carousel', movies);
+        }
+    });
+
     return headerContainer;
 }
