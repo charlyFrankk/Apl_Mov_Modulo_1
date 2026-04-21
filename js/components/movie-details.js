@@ -23,7 +23,7 @@ export const MovieDetails = async (movie) => {
         <p><strong>Productora:</strong> ${movieDetailed.production_companies?.[0]?.name || "NA"}</p>
         <p><strong>País de origen:</strong> ${movieDetailed.origin_country}</p>
         <h3>Reparto Principal:</h3>
-        ${movieCredits.cast.slice(0, 3).map(c => `<span>${c.name}, </span>`).join('')}
+        ${movieCredits.cast.slice(0, 3).map(c => `<span>${c.name}</span>`).join('')}
         
         `;
 

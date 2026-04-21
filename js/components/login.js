@@ -8,6 +8,9 @@ export function renderLogin() {
         container.style.display = 'flex'; 
 
         container.innerHTML = `
+            <div class="logo" id="logo">
+                <img src="../assets/logo.jpg" alt="Logo de la aplicación" class="logo-image">
+            </div>
             <form id="login-form">
                 <h2>Iniciar Sesión</h2>
                 <input type="text" id="username" placeholder="Tu nombre" required>
