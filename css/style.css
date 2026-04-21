@@ -1,8 +1,3 @@
-/* ============================================================
-   CF MOVIE QUEST — styles.css
-   Mobile-first · Dark mode · Basado en paleta del logo
-   ============================================================ */
-
 /* ── Google Fonts ── */
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&display=swap');
 
@@ -136,7 +131,7 @@ a {
     border-radius: var(--radius-md);
 }
 
-/* Grupo central: Historial + Contacto */
+/* Grupo central: Historial + Contacto + Cerrar sesión */
 .others {
     display: flex;
     align-items: center;
@@ -146,7 +141,7 @@ a {
     justify-content: center;
 }
 
-/* Grupo derecho: email + Cerrar sesión */
+/* Grupo derecho: Usuario  */
 .header-user {
     display: flex;
     align-items: center;
@@ -204,7 +199,7 @@ a {
     color: var(--accent-pink);
 }
 
-/* Cerrar sesión → peligro suave */
+/* Cerrar sesión */
 #logout-button {
     background: transparent;
     color: var(--text-muted);
@@ -286,6 +281,7 @@ a {
 /* ── Fast search buttons ── */
 .fast-search-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     overflow-x: auto;
     padding: 10px 0 12px;
@@ -627,6 +623,20 @@ a {
     .movie-details h2 {
         font-size: 2.2rem;
     }
+    
+    #login-container .logo-image {
+        height: 120px;
+    }
+
+    #login-form {
+        max-width: 420px;
+        padding: 44px 40px 40px;
+    }
+
+    #login-form h2 {
+        font-size: 2.4rem;
+    }
+
 }
 
 /* ============================================================
@@ -680,7 +690,7 @@ a {
     /* ── Movie Details: grid 2 columnas ──
      Col 1: imagen fija a la izquierda
      Col 2: todos los demás elementos apilados igual que en mobile
-  ── */
+    */
     .movie-details {
         display: grid;
         grid-template-columns: 240px 1fr;
@@ -705,7 +715,7 @@ a {
         grid-column: 2;
     }
 
-    /* Pequeños ajustes tipográficos en desktop */
+    /* Ajustes en desktop */
     .movie-details h2 {
         font-size: 2.1rem;
     }
@@ -724,7 +734,7 @@ a {
 }
 
 /* ============================================================
-   UTILIDADES EXTRA
+   UTILIDADES
    ============================================================ */
 
 /* Animación de entrada para las cards */
@@ -744,7 +754,6 @@ a {
     animation: fadeUp 0.35s ease both;
 }
 
-/* Stagger por posición (JS puede añadir --i) */
 .movie-card:nth-child(1) {
     animation-delay: 0.04s;
 }
@@ -773,7 +782,7 @@ a {
     animation-delay: 0.28s;
 }
 
-/* Skeleton loading (opcional) */
+/* Skeleton loading */
 .skeleton {
     background: linear-gradient(90deg,
             var(--bg-card) 25%,
@@ -796,7 +805,6 @@ a {
 
 /* ============================================================
    LOGIN
-   #login-container cubre toda la pantalla antes del .container
    ============================================================ */
 
 /* Overlay fullscreen centrado */
@@ -809,7 +817,6 @@ a {
         var(--bg-deep);
     display: flex;
     flex-direction: column;
-    /* logo arriba, form abajo */
     align-items: center;
     justify-content: center;
     gap: 28px;
