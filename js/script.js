@@ -33,15 +33,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // EJECUCIÓN INICIAL: Esto es lo que faltaba para que arranque
     checkAuth();
 
-    document.getElementById('logo')?.addEventListener('click', () => {
-        location.reload();
-    });
-
-    document.getElementById('logout-button')?.addEventListener('click', () => {
-        storage.remove('CFMovieQuest_user');
-        location.reload();
-    });
-
 });
 
 

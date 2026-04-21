@@ -1,166 +1,929 @@
-/*paleta de colores nuestras */
-:root {
-    /* Paleta de colores */
-    --primary-color: #000000;    /* Blanco principal */
-    --primary-hover: #0d1e30;    /*pasar mouse x encima*/
-    --secondary-color: #1f0808;  /* Rojo para botones/acciones importantes */
-    --bg-dark: #121212;         /* Fondo de la app */
-    --bg-card: #1e1e1e;         /* Fondo de tarjetas/formularios */
-    --text-main: #ffffff;
-    --text-muted: #b3b3b3;
-    --error: #ff4444;
+/* ============================================================
+   CF MOVIE QUEST — styles.css
+   Mobile-first · Dark mode · Basado en paleta del logo
+   ============================================================ */
 
-    /* Fuentes */
-    --font-main: 'Exo 2', sans-serif;
-    --font-title: 'Orbitron', sans-serif; /* Muy bueno para temática cine/tech */
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&display=swap');
+
+/* ── Variables ── */
+:root {
+    --bg-deep: #0a0a10;
+    --bg-surface: #12121c;
+    --bg-card: #1a1a28;
+    --bg-card-hover: #21213a;
+
+    --accent-red: #e8163a;
+    --accent-pink: #d4447a;
+    --accent-gold: #f5b800;
+    --accent-orange: #f07d1a;
+
+    --gradient-brand: linear-gradient(135deg, var(--accent-red), var(--accent-pink));
+    --gradient-gold: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+
+    --text-primary: #f0f0f8;
+    --text-secondary: #9090b0;
+    --text-muted: #55556a;
+
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-accent: rgba(232, 22, 58, 0.4);
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-pill: 100px;
+
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(232, 22, 58, 0.25);
+
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+
+    --header-height-mobile: auto;
+    --transition: 0.2s ease;
 }
-/* MOBILE FIRST - Base styles for mobile */
-html {
-  font-size: 62.5%;
-  /*Como 62.5% de 16px da 10px:
-    1rem = 10px
-    1.6rem = 16px
-    2.4rem = 24px */
-}
-body {
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Exo 2', sans-serif; /* Uso fuente que tenemos en el HTML */
-}
-/* charly usamos una clase o por id ya que ellogin lo usamos una sola vez?*/
-#login-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--primary-color);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
 }
 
-#login-form {
-    background: var(--secondary-color);
-    padding: 2rem;
-    border-radius: 8px;
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100vh;
+    /* grain overlay para profundidad */
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 22, 58, 0.08) 0%, transparent 70%);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: var(--font-body);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ── Container ── */
+.container {
     display: flex;
     flex-direction: column;
-    /* En móvil, que ocupe el 85% del ancho */
-    width: 85%; 
-    max-width: 400px; 
-    border: 1px solid #333;
+    min-height: 100vh;
 }
 
-#login-form h2 {
-    color: #fff;
-    text-align: center;
-    margin-bottom: 1.5rem;
+/* ============================================================
+   HEADER
+   El header tiene 3 filas en mobile:
+   1. .header-row-top  → logo | nav-buttons | user
+   2. .search-bar      → título + buscador
+   3. .fast-search-buttons → chips de género
+   ============================================================ */
+.header {
+    background: rgba(10, 10, 16, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 16px;
+    display: flex !important;
+    flex-direction: column;
+    gap: 0;
 }
 
-#login-form input {
-    margin-bottom: 1rem;
-    padding: 0.8rem;
-    background: #2a2a2a;
-    border: 1px solid #444;
-    color: #fff;
-    border-radius: 4px;
+/* ── Fila superior: logo | botones nav | usuario ── */
+.header-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
-#login-form button {
-    padding: 0.8rem;
-    background: #007bff; /* Podés usar el azul institucional o rojo */
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-weight: bold;
-    cursor: pointer;
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .logo-image {
-    width: 200px;
-    height: auto;
+    height: 56px;
+    width: auto;
+    object-fit: contain;
+    border-radius: var(--radius-md);
 }
 
-#logo {
-    cursor: pointer;
+/* Grupo central: Historial + Contacto */
+.others {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    /* ocupa el espacio sobrante entre logo y user */
+    justify-content: center;
 }
 
-/* 1. El contenedor que tiene el display flex */
-.movies-carousel {
-    display: flex; /*ponemos las peliculas en fila una al lado de la otra*/
-    flex-direction: row;      /* obligo a que sea fila */
-    flex-wrap: nowrap;      /* ¡CLAVE! Prohibimos que las peliculas bajen a la siguiente fila */
-
-    /* El truco: le damos un ancho máximo y permitimos scroll */
-    width: 100vw;               /* Ocupa el ancho de la ventana */
-    max-width: 100%;
-
-    overflow-x: scroll !important; /* Habilita el scroll horizontal */
-    overflow-y: hidden;     /* Evita saltos verticales */
-    gap: 1.2rem;
-    padding: 1.5rem;
-    width: 100% ; 
-    box-sizing: border-box; /* Importante para que el padding no sume ancho */
-    scroll-behavior: smooth; /* Para que el deslizamiento sea suave */
-    scrollbar-width: none;  /* Oculta la barra en Firefox */
-    /* Para que sea suave en móviles */
-    -webkit-overflow-scrolling: touch;
+/* Grupo derecho: email + Cerrar sesión */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
 }
-/* Ocultar barra de scroll en Chrome y Safari para que parezca una App */
-.movies-carousel::-webkit-scrollbar {
+
+#user-name-display {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    /* oculto en mobile para ahorrar espacio */
     display: none;
 }
 
-/* 2. La Card (El molde que creamos en movie-card.js) */
-.movie-card {
-    flex: 0 0 14rem; /* Cada tarjeta ocupa un ancho fijo */
-    width: 14rem;            /* Reforzamos el ancho */
-    background: var(--bg-card);
-    border-radius: 0.8rem;
-    overflow: hidden;  /* Para que las imágenes no sobresalgan */
-    transition: transform 0.3s ease; /* Quitamos el ';' que sobraba antes de ease */
-    border: 1px solid #333; /* Agrega un borde oscuro para resaltar las tarjetas */
-    color: var(--text-main);
-    cursor: pointer; /* Cambia el cursor para indicar que es interactivo */
-}
-.movie-card:hover {
-    transform: scale(1.08); /* Efecto Netflix al pasar el mouse */
-    z-index: 10;
+/* ── Estilos de botones del header (todos) ── */
+#logout-button,
+#historial-button,
+#contact-button {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+    white-space: nowrap;
 }
 
-/* 3. La imagen dentro de la card */
+/* Historial → relleno con gradiente brand */
+#historial-button {
+    background: var(--gradient-brand);
+    color: #fff;
+    border: none;
+}
+
+#historial-button:hover {
+    opacity: 0.85;
+    box-shadow: var(--shadow-glow);
+}
+
+/* Contacto → borde sutil */
+#contact-button {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+}
+
+#contact-button:hover {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+}
+
+/* Cerrar sesión → peligro suave */
+#logout-button {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+}
+
+#logout-button:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+/* ── Search bar ── */
+.search-bar {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.container-busqueda {
+    display: flex;
+    gap: 8px;
+}
+
+#search-input {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    padding: 10px 16px;
+    outline: none;
+    transition: var(--transition);
+}
+
+#search-input::placeholder {
+    color: var(--text-muted);
+}
+
+#search-input:focus {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 0 3px rgba(232, 22, 58, 0.15);
+    background: var(--bg-card-hover);
+}
+
+#search-button {
+    background: var(--gradient-brand);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+#search-button:hover {
+    opacity: 0.88;
+    box-shadow: var(--shadow-glow);
+}
+
+#search-button:active {
+    transform: scale(0.97);
+}
+
+/* ── Fast search buttons ── */
+.fast-search-buttons {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0 12px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.fast-search-buttons::-webkit-scrollbar {
+    display: none;
+}
+
+.fast-search-button {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 5px 13px;
+    transition: var(--transition);
+}
+
+.fast-search-button:hover,
+.fast-search-button.active {
+    background: var(--gradient-brand);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: var(--shadow-glow);
+}
+
+.fast-search-button:active {
+    transform: scale(0.95);
+}
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+.main {
+    flex: 1;
+    padding: 20px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ── Category titles ── */
+.category-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.category-title small {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.category-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background: var(--gradient-brand);
+    border-radius: 2px;
+    margin-right: 4px;
+}
+
+/* ── Movies section ── */
+.movies-section {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Movies carousel ── */
+.movies-carousel {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-red) transparent;
+    /* Snap suave */
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.movies-carousel::-webkit-scrollbar {
+    height: 3px;
+}
+
+.movies-carousel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.movies-carousel::-webkit-scrollbar-thumb {
+    background: var(--accent-red);
+    border-radius: 4px;
+}
+
+/* ── Movie Card ── */
+.movie-card {
+    flex-shrink: 0;
+    width: 120px;
+    scroll-snap-align: start;
+    cursor: pointer;
+    transition: transform var(--transition);
+}
+
+.movie-card:hover {
+    transform: translateY(-4px);
+}
+
+.movie-card:active {
+    transform: scale(0.97);
+}
+
+.movie-card__poster {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 2/3;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+}
+
 .movie-card__poster img {
     width: 100%;
-    height: 20rem  ; /* Altura fija para uniformidad */
-    display: block;
-    object-fit: cover;      /* Evita que la imagen  se estire feo */
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
 }
-/* 4. Estilo de los textos */
-.movie-card__info {
-    padding: 0.8rem;
+
+.movie-card:hover .movie-card__poster img {
+    transform: scale(1.04);
+}
+
+.movie-card__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px 8px 7px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
 }
 
 .movie-card__rating {
-    color: #f1c40f; /* Color dorado para la estrella */
-    font-weight: bold;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    letter-spacing: 0.02em;
 }
-/* TABLET STYLES - 768px and up */
-@media screen and (min-width: 768px) {
+
+.movie-card__info {
+    padding: 7px 2px 0;
+}
+
+.movie-card__title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.movie-card__year {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ── Search results section ── */
+.search-result-section {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================================
+   MOVIE DETAILS PAGE
+   ============================================================ */
+.movie-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.movie-details h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, #fff 60%, var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.movie-details img {
+    width: 100%;
+    max-width: 260px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card), var(--shadow-glow);
+    align-self: flex-start;
+}
+
+.movie-details p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+.movie-details p strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Sinopsis highlight */
+.movie-details p:has(strong:first-child) {
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent-red);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 12px 14px;
+}
+
+.movie-details h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.07em;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 6px;
+    margin-top: 4px;
+}
+
+.movie-details span {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 3px 12px;
+    margin: 3px 3px 3px 0;
+}
+
+/* Botón favorito */
+.favourite-button {
+    align-self: flex-start;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-card);
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    transition: var(--transition);
+}
+
+.favourite-button:hover {
+    background: var(--gradient-gold);
+    color: var(--bg-deep);
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(245, 184, 0, 0.3);
+}
+
+.favourite-button:active {
+    transform: scale(0.97);
+}
+
+/* Variante "Agregar" */
+.favourite-button.add {
+    color: var(--accent-red);
+    border-color: var(--accent-red);
+}
+
+.favourite-button.add:hover {
+    background: var(--gradient-brand);
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+    padding: 20px 16px;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.footer::before {
+    content: 'CF MOVIE QUEST © 2026';
+}
+
+/* ============================================================
+   RESPONSIVE — Tablet  (≥ 600px)
+   ============================================================ */
+@media (min-width: 600px) {
+    .header {
+        padding: 0 24px;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .movie-card {
+        width: 140px;
+    }
+
+    .movie-details img {
+        max-width: 320px;
+    }
+
+    .movie-details h2 {
+        font-size: 2.2rem;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — Desktop  (≥ 900px)
+   ============================================================ */
+@media (min-width: 900px) {
+    .header {
+        padding: 0 40px;
+    }
+
+    .logo-image {
+        height: 164px;
+        border-radius: var(--radius-lg);
+        cursor: pointer;
+    }
+
+    #logout-button,
+    #historial-button,
+    #contact-button {
+        font-size: 0.88rem;
+        padding: 9px 20px;
+    }
+
+    .header-user {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 3px;
+    }
+
+    #user-name-display {
+        display: block;
+        max-width: none;
+        white-space: nowrap;
+        font-size: 1rem;
+    }
+
+    .fast-search-buttons {
+        border-top: 1px solid var(--border-subtle);
+        padding: 10px 0 12px;
+    }
+
+    .main {
+        padding: 32px 40px 60px;
+        gap: 40px;
+    }
+
+    .movie-card {
+        width: 160px;
+    }
+
+    /* ── Movie Details: grid 2 columnas ──
+     Col 1: imagen fija a la izquierda
+     Col 2: todos los demás elementos apilados igual que en mobile
+  ── */
+    .movie-details {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        column-gap: 36px;
+        align-items: start;
+        max-width: 960px;
+    }
+
+    /* La imagen ocupa col 1, se estira por todas las filas del grid */
+    .movie-details img {
+        grid-column: 1;
+        grid-row: 1 / 999;
+        width: 100%;
+        max-width: 240px;
+        align-self: start;
+        position: sticky;
+        top: 20px;
+    }
+
+    /* Todo lo demás: col 2, orden natural, apilado verticalmente */
+    .movie-details>*:not(img) {
+        grid-column: 2;
+    }
+
+    /* Pequeños ajustes tipográficos en desktop */
+    .movie-details h2 {
+        font-size: 2.1rem;
+    }
+
+    .movie-details p {
+        font-size: 0.92rem;
+    }
+
+    .movies-carousel {
+        gap: 16px;
+    }
+
+    .category-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================================
+   UTILIDADES EXTRA
+   ============================================================ */
+
+/* Animación de entrada para las cards */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.movie-card {
+    animation: fadeUp 0.35s ease both;
+}
+
+/* Stagger por posición (JS puede añadir --i) */
+.movie-card:nth-child(1) {
+    animation-delay: 0.04s;
+}
+
+.movie-card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.movie-card:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.movie-card:nth-child(4) {
+    animation-delay: 0.16s;
+}
+
+.movie-card:nth-child(5) {
+    animation-delay: 0.20s;
+}
+
+.movie-card:nth-child(6) {
+    animation-delay: 0.24s;
+}
+
+.movie-card:nth-child(n+7) {
+    animation-delay: 0.28s;
+}
+
+/* Skeleton loading (opcional) */
+.skeleton {
+    background: linear-gradient(90deg,
+            var(--bg-card) 25%,
+            var(--bg-card-hover) 50%,
+            var(--bg-card) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ============================================================
+   LOGIN
+   #login-container cubre toda la pantalla antes del .container
+   ============================================================ */
+
+/* Overlay fullscreen centrado */
+#login-container {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(232, 22, 58, 0.12) 0%, transparent 70%),
+        var(--bg-deep);
+    display: flex;
+    flex-direction: column;
+    /* logo arriba, form abajo */
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 24px 16px;
+}
+
+/* Logo dentro del login */
+#login-container .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#login-container .logo-image {
+    height: 50%;
+    border-radius: var(--radius-lg);
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(232, 22, 58, 0.35));
+    animation: fadeUp 0.4s ease both;
+}
+
+/* Formulario — card centrada */
+#login-form {
+    width: 100%;
+    max-width: 360px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), var(--shadow-glow);
+    animation: fadeUp 0.4s ease both;
+}
+
+/* Título */
+#login-form h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+}
+
+/* Inputs */
+#login-form input[type="text"],
+#login-form input[type="password"] {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 12px 18px;
+    outline: none;
+    transition: var(--transition);
+}
+
+#login-form input::placeholder {
+    color: var(--text-muted);
+}
+
+#login-form input:focus {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 0 3px rgba(232, 22, 58, 0.15);
+    background: var(--bg-card-hover);
+}
+
+/* Botón submit */
+#login-form button[type="submit"] {
+    width: 100%;
+    background: var(--gradient-brand);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 13px 20px;
+    border: none;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+    margin-top: 4px;
+    cursor: pointer;
+}
+
+#login-form button[type="submit"]:hover {
+    opacity: 0.88;
+    box-shadow: var(--shadow-glow);
+}
+
+#login-form button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* Desktop: card más ancha y logo más grande */
+@media (min-width: 600px) {
+    #login-container .logo-image {
+        height: 120px;
+    }
+
     #login-form {
-        padding: 3rem; /* Un poco más de aire en tablets */
+        max-width: 420px;
+        padding: 44px 40px 40px;
     }
-}
 
-/* DESKTOP STYLES - 1024px and up */
-@media screen and (min-width: 1024px) {
-  #login-form {
-        box-shadow: 0 0 30px rgba(0, 123, 255, 0.2); /* le da un brillo sutil */
+    #login-form h2 {
+        font-size: 2.4rem;
     }
-}
-
-/* LARGE DESKTOP - 1440px and up */
-@media screen and (min-width: 1440px) {
-  
 }

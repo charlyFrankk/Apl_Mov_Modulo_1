@@ -13,16 +13,18 @@ export const Header = () => {
     }
     headerContainer.innerHTML =
         `
+        <div class="header-row-top">
     <div class="logo" id="logo">
     <img src="../assets/logo.jpg" alt="Logo de la aplicación" class="logo-image">
     </div>
     <div class="others">
         <button id="historial-button">Historial</button>
         <button id="contact-button">Contacto</button>
+        <button id="logout-button">Cerrar sesión</button>
     </div>
     <div class="header-user">
         <div id="user-name-display"><span id="user-name">${userName}</span></div>
-        <button id="logout-button">Cerrar sesión</button>
+    </div>
     </div>
     <div class="search-bar">
         <h2 class="section-title">Base de películas</h2>
@@ -114,6 +116,15 @@ export const Header = () => {
         ...historial[index]
       }));
     };
+
+    headerContainer.querySelector('#logo')?.addEventListener('click', () => {
+        location.reload();
+    });
+
+    headerContainer.querySelector('#logout-button')?.addEventListener('click', () => {
+        storage.remove('CFMovieQuest_user');
+        location.reload();
+    });
 
     return headerContainer;
 }
