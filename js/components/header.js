@@ -3,6 +3,7 @@ import { storage } from "../application/storage-handler.js";
 import { createMovieCard } from "./movie-card.js";
 import { fillCarousel } from "../application/helpers.js";
 import { getMovieDetails } from "../application/movie-service.js";
+import { resetMainContext } from "../application/helpers.js";
 
 export const Header = () => {
     const userData = storage.get('CFMovieQuest_user');
@@ -15,7 +16,7 @@ export const Header = () => {
         `
         <div class="header-row-top">
     <div class="logo" id="logo">
-    <img src="../assets/logo.jpg" alt="Logo de la aplicación" class="logo-image">
+    <img src="./assets/logo.jpg" alt="Logo de la aplicación" class="logo-image">
     </div>
     <div class="others">
         <button id="historial-button">Historial</button>
@@ -52,6 +53,8 @@ export const Header = () => {
 
     headerContainer.addEventListener('click', async (e) => {
         if (e.target.className === 'fast-search-button') {
+             resetMainContext(); // <-- Esto elimina cualquier detalle abierto antes de mostrar resultados
+
             const category = e.target.getAttribute('data-category');
             const searchResultSection = document.getElementsByClassName('search-result-section')[0];
             const categoryTitle = document.querySelector(
@@ -86,6 +89,7 @@ export const Header = () => {
     headerContainer.querySelector('#search-button').addEventListener('click', async () => {
         const query = headerContainer.querySelector('#search-input').value;
         if (query.trim() !== '') {
+            resetMainContext(); // <-- Esto elimina cualquier detalle abierto antes de mostrar resultados
             const searchResultSection = document.getElementsByClassName('search-result-section')[0];
             const hint = searchResultSection.querySelector('.category-title small');
             hint.textContent = ` - "${query}"`;
