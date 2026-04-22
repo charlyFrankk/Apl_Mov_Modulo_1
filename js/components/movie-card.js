@@ -21,12 +21,18 @@ export function createMovieCard(movie) {
         </div>
     `;
 
-    card.addEventListener('click', async () => {
-        const movieDetails = await MovieDetails(movie);
+card.addEventListener('click', async () => {
         const mainElement = document.querySelector('main');
         if (mainElement) {
             saveVisit(movie.id);
-            mainElement.innerHTML = '';
+            
+            // 1. Ocultamos las secciones actuales sin borrarlas
+            Array.from(mainElement.children).forEach(child => {
+                child.style.display = 'none';
+            });
+
+            // 2. Cargamos e inyectamos el detalle
+            const movieDetails = await MovieDetails(movie);
             mainElement.appendChild(movieDetails);
         }
     });

@@ -317,8 +317,40 @@ a {
 
 .fast-search-button:active {
     transform: scale(0.95);
+}/* Estilo blindado para el botón de cerrar */
+/* BOTÓN DE CIERRE FLOTANTE DEFINITIVO */
+.close-modal-btn-floating {
+    position: fixed !important; /* Lo saca del flujo del detalle */
+    top: 25px !important;
+    right: 25px !important;
+    width: 50px !important;
+    height: 50px !important;
+    
+    /* Colores y forma */
+    background: var(--gradient-brand) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    border: none !important;
+    
+    /* Centrado de la X */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    
+    font-size: 2rem !important;
+    cursor: pointer !important;
+    z-index: 10000 !important; /* Por encima de todo */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5), var(--shadow-glow) !important;
 }
 
+.close-modal-btn-floating:hover {
+    transform: scale(1.1) rotate(90deg);
+}
+
+/* IMPORTANTE: Liberar el contenedor padre */
+.movie-details {
+    position: static !important; 
+}
 /* ============================================================
    MAIN
    ============================================================ */
@@ -329,7 +361,6 @@ a {
     flex-direction: column;
     gap: 32px;
 }
-
 /* ── Category titles ── */
 .category-title {
     font-family: var(--font-display);
