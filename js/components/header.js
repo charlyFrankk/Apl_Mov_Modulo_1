@@ -1,9 +1,10 @@
 import { searchMovies, searchMoviesByGenre } from "../application/movie-service.js";
 import { storage } from "../application/storage-handler.js";
 import { createMovieCard } from "./movie-card.js";
-import { fillCarousel } from "../application/helpers.js";
 import { getMovieDetails } from "../application/movie-service.js";
 import { resetMainContext } from "../application/helpers.js";
+import { fillCarousel, fillGrid } from "../application/helpers.js";
+
 
 export const Header = () => {
     const userData = storage.get('CFMovieQuest_user');
@@ -66,7 +67,7 @@ export const Header = () => {
             hint.textContent = ` - "${category}"`;
             searchResultSection.style.display = 'block';
             const movies = await searchMoviesByGenre(category);
-            fillCarousel('search-result-carousel', movies);
+            fillGrid('search-result-carousel', movies);
         }
     });
 
@@ -95,7 +96,7 @@ export const Header = () => {
             hint.textContent = ` - "${query}"`;
             searchResultSection.style.display = 'block';
             const movies = await searchMovies(query);
-            fillCarousel('search-result-carousel', movies);
+            fillGrid('search-result-carousel', movies);
         }
     });
 
