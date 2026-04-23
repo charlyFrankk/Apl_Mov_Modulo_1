@@ -25,7 +25,19 @@ card.addEventListener('click', async () => {
         const mainElement = document.querySelector('main');
         if (mainElement) {
             saveVisit(movie.id);
-            
+
+            // guardamos si el resultado era grid o carousel
+            const searchCarousel = document.getElementById('search-result-carousel');
+            if (searchCarousel) {
+                searchCarousel.dataset.mode = searchCarousel.classList.contains('movies-grid') 
+                    ? 'grid' 
+                    : 'carousel';
+            }
+            // ocultar búsqueda y filtros del header
+            document.querySelector('.search-bar').style.display = 'none';
+            document.querySelector('.fast-search-buttons').style.display = 'none';
+            document.querySelector('.header-row-top').style.display = 'none'; // 👈 esto
+
             // 1. Ocultamos las secciones actuales sin borrarlas
             Array.from(mainElement.children).forEach(child => {
                 child.style.display = 'none';
