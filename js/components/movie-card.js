@@ -3,9 +3,7 @@ import { MovieDetails } from "./movie-details.js";
 
 export function createMovieCard(movie) {
     const card = document.createElement('div');
-    card.classList.add('movie-card'); // le asigno la clase CSS
-
-    // le inyecto el contenido dinámico
+    card.classList.add('movie-card');
     card.innerHTML = `
         <div class="movie-card__poster">
             <img src="${movie.posterUrl}" alt="${movie.title}" loading="lazy">
@@ -24,13 +22,14 @@ export function createMovieCard(movie) {
     card.addEventListener('click', async () => {
         const movieDetails = await MovieDetails(movie);
         const mainElement = document.querySelector('main');
+        const overlay = document.getElementById('movie-modal-overlay');
+        const modalContent = document.getElementById('modal-content');
         if (mainElement) {
             saveVisit(movie.id);
-            mainElement.innerHTML = `<section class="search-result-section" style="display:none;">
-                <h3 class="category-title">Resultados de la busqueda <small></small></h3>
-                <div id="search-result-carousel" class="movies-carousel"></div>
-            </section>`;
-            mainElement.appendChild(movieDetails);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(movieDetails);
+            overlay.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
         }
     });
 

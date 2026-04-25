@@ -26,6 +26,19 @@ document.addEventListener('DOMContentLoaded', function () {
             renderLogin();
         }
     }
+    
+    const overlay = document.getElementById('movie-modal-overlay');
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => {
+        if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeModal();
+    });
+    function closeModal() {
+        overlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+    }
 
     // Escuchamos el evento de login exitoso
     window.addEventListener('userLoginSuccess', checkAuth);
