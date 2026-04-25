@@ -19,8 +19,7 @@ export function createMovieCard(movie) {
         </div>
     `;
 
-    card.addEventListener('click', async () => {
-        const movieDetails = await MovieDetails(movie);
+card.addEventListener('click', async () => {
         const mainElement = document.querySelector('main');
         const overlay = document.getElementById('movie-modal-overlay');
         const modalContent = document.getElementById('modal-content');
