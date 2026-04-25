@@ -1,10 +1,12 @@
 import { createMovieCard } from "../components/movie-card.js";
+import { getMovieDetails } from "./movie-service.js";
+import { readHistory } from "./storage-handler.js";
 
 export const validateInputs = () => {
 
 };
 
-export async function fillCarousel(containerId, movies) {
+export const fillCarousel = async (containerId, movies) => {
     const container = document.getElementById(containerId);
     container.innerHTML = '';
     if (container && movies) {
@@ -26,3 +28,15 @@ export async function fillCarousel(containerId, movies) {
         });
     }
 }
+
+export const getHistorialMoviesDetails = async () => {
+    const historial = readHistory();
+    const movies = await Promise.all(
+        historial.map(hist => getMovieDetails(hist.id))
+    );
+
+    return movies.map((movie, index) => ({
+        ...movie,
+        ...historial[index]
+    }));
+};

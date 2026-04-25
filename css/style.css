@@ -477,7 +477,7 @@ a {
 /* ============================================================
    MOVIE DETAILS PAGE
    ============================================================ */
-.movie-details {
+.movie-details div {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -486,7 +486,7 @@ a {
     width: 100%;
 }
 
-.movie-details h2 {
+.movie-details div h2 {
     font-family: var(--font-display);
     font-size: 1.8rem;
     letter-spacing: 0.05em;
@@ -498,7 +498,7 @@ a {
     background-clip: text;
 }
 
-.movie-details img {
+.movie-details div img {
     width: 100%;
     max-width: 260px;
     border-radius: var(--radius-lg);
@@ -506,26 +506,26 @@ a {
     align-self: flex-start;
 }
 
-.movie-details p {
+.movie-details div p {
     font-size: 0.9rem;
     color: var(--text-secondary);
     line-height: 1.65;
 }
 
-.movie-details p strong {
+.movie-details div p strong {
     color: var(--text-primary);
     font-weight: 600;
 }
 
 /* Sinopsis highlight */
-.movie-details p:has(strong:first-child) {
+.movie-details div p:has(strong:first-child) {
     background: var(--bg-card);
     border-left: 3px solid var(--accent-red);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     padding: 12px 14px;
 }
 
-.movie-details h3 {
+.movie-details div h3 {
     font-family: var(--font-display);
     font-size: 1.1rem;
     letter-spacing: 0.07em;
@@ -535,7 +535,7 @@ a {
     margin-top: 4px;
 }
 
-.movie-details span {
+.movie-details div span {
     display: inline-block;
     font-size: 0.82rem;
     color: var(--text-secondary);
@@ -699,10 +699,10 @@ a {
         max-width: 960px;
     }
 
-    /* La imagen ocupa col 1, se estira por todas las filas del grid */
+    /* La imagen ocupa col 1, arranca en fila 1 y se extiende hasta el final */
     .movie-details img {
         grid-column: 1;
-        grid-row: 1 / 999;
+        grid-row: 1 / -1;
         width: 100%;
         max-width: 240px;
         align-self: start;
@@ -710,13 +710,15 @@ a {
         top: 20px;
     }
 
-    /* Todo lo demás: col 2, orden natural, apilado verticalmente */
+    /* Todo lo demás: col 2, apilado verticalmente */
     .movie-details>*:not(img) {
         grid-column: 2;
     }
 
-    /* Ajustes en desktop */
+    /* h2 en col 2 fila 1: ancla el flujo del contenido y ajusta tamaño */
     .movie-details h2 {
+        grid-column: 2;
+        grid-row: 1;
         font-size: 2.1rem;
     }
 

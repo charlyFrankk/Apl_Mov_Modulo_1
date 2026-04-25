@@ -26,7 +26,10 @@ export function createMovieCard(movie) {
         const mainElement = document.querySelector('main');
         if (mainElement) {
             saveVisit(movie.id);
-            mainElement.innerHTML = '';
+            mainElement.innerHTML = `<section class="search-result-section" style="display:none;">
+                <h3 class="category-title">Resultados de la busqueda <small></small></h3>
+                <div id="search-result-carousel" class="movies-carousel"></div>
+            </section>`;
             mainElement.appendChild(movieDetails);
         }
     });
