@@ -1,6 +1,6 @@
 import { createMovieCard } from "../components/movie-card.js";
 import { getMovieDetails } from "./movie-service.js";
-import { readHistory } from "./storage-handler.js";
+import { readHistory, getMoviesFav } from "./storage-handler.js";
 
 export const validateInputs = () => {
 
@@ -39,4 +39,17 @@ export const getHistorialMoviesDetails = async () => {
         ...movie,
         ...historial[index]
     }));
+};
+
+
+export const getFavoriteMoviesDetails = async () => {
+  const favorites = getMoviesFav();
+  const movies = await Promise.all(
+    favorites.map(fav => getMovieDetails(fav.id))
+  );
+
+  return movies.map((movie, index) => ({
+    ...movie,
+    ...favorites[index]
+  }));
 };

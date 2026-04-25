@@ -1,7 +1,7 @@
 const STORAGE_KEY_FAV = "CFMovieQuest_favoritesMovies";
 const STORAGE_KEY_HIST = "CFMovieQuest_historicMovies";
 
-const readStorage = () => {
+export const readStorageFav = () => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY_FAV);
     return stored ? JSON.parse(stored) : [];
@@ -11,12 +11,12 @@ const readStorage = () => {
   }
 };
 
-export const movieExists = (movieId) => {
-  const movies = readStorage();
+export const movieExistsFav = (movieId) => {
+  const movies = readStorageFav();
   return movies.some(m => m.id === movieId);
 };
 
-const writeStorage = (data) => {
+const writeStorageFav = (data) => {
   try {
     localStorage.setItem(STORAGE_KEY_FAV, JSON.stringify(data));
   } catch (error) {
@@ -24,27 +24,27 @@ const writeStorage = (data) => {
   }
 };
 
-export const saveMovie = (movieId, userData) => {
-  const movies = readStorage();
+export const saveMovieFav = (movieId, userData) => {
+  const movies = readStorageFav();
 
   const exists = movies.find(m => m.id === movieId);
   if (!exists) {
     movies.push({ id: movieId, ...userData });
-    writeStorage(movies);
+    writeStorageFav(movies);
   } else {
     console.warn(`La película con ID ${movieId} ya está guardada.`);
   }
 };
 
-export const getMovies = () => readStorage();
+export const getMoviesFav = () => readStorageFav();
 
-export const removeMovie = (movieId) => {
-  const movies = readStorage();
+export const removeMovieFav = (movieId) => {
+  const movies = readStorageFav();
   const updated = movies.filter(m => m.id !== movieId);
-  writeStorage(updated);
+  writeStorageFav(updated);
 };
 
-export const clearMovies = () => {
+export const clearMoviesFav = () => {
   try {
     localStorage.removeItem(STORAGE_KEY_FAV);
   } catch (error) {

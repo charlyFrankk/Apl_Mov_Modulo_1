@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
             renderLogin();
         }
     }
-    
+
     const overlay = document.getElementById('movie-modal-overlay');
     document.getElementById('modal-close-btn').addEventListener('click', closeModal);
     overlay.addEventListener('click', e => {

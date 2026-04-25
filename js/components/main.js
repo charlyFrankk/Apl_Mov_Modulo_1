@@ -1,6 +1,7 @@
 import { createMovieCard } from './movie-card.js';
 import { getPopularMovies, getNowPlayingMovies, getMovieDetails } from '../application/movie-service.js';
 import { fillCarousel } from '../application/helpers.js';
+import { getFavoriteMoviesDetails } from  '../application/helpers.js';
 
 export function renderMainStructure() {
     const mainElement = document.querySelector('main');
@@ -43,26 +44,4 @@ export const Main = async () => {
     await fillCarousel('favorites-carousel', favoritesMovies);
     await fillCarousel('popular-carousel', popularMovies);
     await fillCarousel('now-playing-carousel', nowPlaying);
-};
-
-const readFavorites = () => {
-  try {
-    const stored = localStorage.getItem("CFMovieQuest_favoritesMovies");
-    return stored ? JSON.parse(stored) : [];
-  } catch (error) {
-    console.error("Error al leer favoritos:", error);
-    return [];
-  }
-};
-
-export const getFavoriteMoviesDetails = async () => {
-  const favorites = readFavorites();
-  const movies = await Promise.all(
-    favorites.map(fav => getMovieDetails(fav.id))
-  );
-
-  return movies.map((movie, index) => ({
-    ...movie,
-    ...favorites[index]
-  }));
 };

@@ -1,6 +1,6 @@
 import { getMovieDetails, getCredits } from "../application/movie-service.js";
-import { movieExists, removeMovie, saveMovie } from "../application/storage-handler.js";
-import { resetMainContext } from "../application/helpers.js";   
+import { movieExistsFav, removeMovieFav, saveMovieFav } from "../application/storage-handler.js";
+
 export const MovieDetails = async (movie) => {
     const detailsContainer = document.createElement('div');
     detailsContainer.classList.add('movie-details');
@@ -25,30 +25,13 @@ export const MovieDetails = async (movie) => {
                 ${movieCredits.cast.slice(0, 3).map(c => `<span>${c.name}</span>`).join('')}
             </div>
         `;
-    // LÓGICA DE CIERRE SIN RECARGAR
-    detailsContainer.querySelector('#back-button').addEventListener('click', () => {
-        const mainElement = document.querySelector('main');
-        
-        // 1. Eliminamos el detalle del DOM
-        detailsContainer.remove();
-        
-        // 2. Volvemos a mostrar todas las secciones que ocultamos
-        Array.from(mainElement.children).forEach(child => {
-            // Si es la sección de búsqueda, solo la mostramos si tiene contenido
-            if (child.classList.contains('search-result-section')) {
-                const hasResults = child.querySelector('.movies-carousel').children.length > 0;
-                if (hasResults) child.style.display = 'block';
-            } else {
-                child.style.display = 'block';
-            }
-        });
-    });
-    if (movieExists(movie.id)) {
+    
+    if (movieExistsFav(movie.id)) {
         detailsContainer.querySelector(`#favourite-button-${movie.id}`).textContent = "Sacar de Favoritos";
     }
 
     detailsContainer.querySelector(`#favourite-button-${movie.id}`).addEventListener('click', () => {
-        if (!movieExists(movie.id)) {
+        if (!movieExistsFav(movie.id)) {
             // INFO MOCKEADA PARA GUARDAR PELÍCULA, HAY QUE REEMPLAZARLA POR LA REAL,
             // CON LOS DATOS QUE SEAN NECESARIOS PARA MOSTRAR EN FAVORITOS Y DETALLE
             const movieData = {
@@ -56,17 +39,14 @@ export const MovieDetails = async (movie) => {
                 email: "PEPE@franco.com",
                 mensaje: "Me gusta esta película"
             }
-            saveMovie(movie.id, movieData);
+            saveMovieFav(movie.id, movieData);
             detailsContainer.querySelector(`#favourite-button-${movie.id}`).textContent = "Sacar de Favoritos";
         } else {
-            removeMovie(movie.id);
+            removeMovieFav(movie.id);
             detailsContainer.querySelector(`#favourite-button-${movie.id}`).textContent = "Agregar a Favoritos";
         }
     });
-    // LLAMADA A LA CÁPSULA EN EL BOTÓN VOLVER
-    detailsContainer.querySelector('#back-button').addEventListener('click', () => {
-        resetMainContext(); // Limpia el detalle y desoculta el Main
-    });
+
     return detailsContainer;
 
 }
