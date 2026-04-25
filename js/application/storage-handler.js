@@ -52,7 +52,7 @@ export const clearMovies = () => {
   }
 };
 
-const readHistory = () => {
+export const readHistory = () => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY_HIST);
     return stored ? JSON.parse(stored) : [];
@@ -93,10 +93,8 @@ export const clearVisitHistory = () => {
   }
 };
 
-// storage-handler.js
 export const storage = {
   save(key, value) {
-    // Al ser un objeto o string, lo ideal es stringificarlo por las dudas
     localStorage.setItem(key, JSON.stringify(value));
   },
   get(key) {
@@ -104,7 +102,7 @@ export const storage = {
     try {
       return JSON.parse(data);
     } catch (e) {
-      return data; // Si no es JSON, devuelve el string tal cual
+      return data;
     }
   },
   remove(key) {

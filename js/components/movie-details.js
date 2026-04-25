@@ -9,25 +9,21 @@ export const MovieDetails = async (movie) => {
     const movieCredits = await getCredits(movie.id);
 
     detailsContainer.innerHTML = `
-      <button id="back-button" class="close-modal-btn-floating" aria-label="Cerrar detalle">
-            &times;
-        </button>
-        <section class="search-result-section" style="display:none;">
-            <h3 class="category-title">Resultados de la busqueda</h3>
-            <div id="search-result-carousel" class="movies-carousel"></div>
-        </section>
-        <h2>${movie.title} (${movie.year})</h2>
-        <p><strong>Duración:</strong> ${movieDetailed.runtime} minutos</p>
-        <p><strong>Rating:</strong> ${movie.rating}</p>
-        <img src="${movie.posterUrl}" alt="${movie.title} poster">
-        <button class="favourite-button" id="favourite-button-${movie.id}">Agregar a Favoritos</button>
-        <p><strong>Sinopsis:</strong> ${movieDetailed.overview}</p>
-        <p><strong>Géneros:</strong> ${movieDetailed.genres.map(g => g.name).join(', ')}</p>
-        <p><strong>Productora:</strong> ${movieDetailed.production_companies?.[0]?.name || "NA"}</p>
-        <p><strong>País de origen:</strong> ${movieDetailed.origin_country}</p>
-        <h3>Reparto Principal:</h3>
-        ${movieCredits.cast.slice(0, 3).map(c => `<span>${c.name}</span>`).join('')}
-        
+            <h2>${movie.title} (${movie.year})</h2>
+            <div class="movie-poster">
+                <img src="${movie.posterUrl}" alt="${movie.title} poster">
+            </div>
+            <div class="movie-info">
+                <p><strong>Duración:</strong> ${movieDetailed.runtime} minutos</p>
+                <p><strong>Rating:</strong> ${movie.rating}</p>
+                <button class="favourite-button" id="favourite-button-${movie.id}">Agregar a Favoritos</button>
+                <p><strong>Sinopsis:</strong> ${movieDetailed.overview}</p>
+                <p><strong>Géneros:</strong> ${movieDetailed.genres.map(g => g.name).join(', ')}</p>
+                <p><strong>Productora:</strong> ${movieDetailed.production_companies?.[0]?.name || "NA"}</p>
+                <p><strong>País de origen:</strong> ${movieDetailed.origin_country}</p>
+                <h3>Reparto Principal:</h3>
+                ${movieCredits.cast.slice(0, 3).map(c => `<span>${c.name}</span>`).join('')}
+            </div>
         `;
     // LÓGICA DE CIERRE SIN RECARGAR
     detailsContainer.querySelector('#back-button').addEventListener('click', () => {

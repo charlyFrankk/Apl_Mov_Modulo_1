@@ -1,10 +1,12 @@
 import { createMovieCard } from "../components/movie-card.js";
+import { getMovieDetails } from "./movie-service.js";
+import { readHistory } from "./storage-handler.js";
 
 export const validateInputs = () => {
 
 };
 
-export async function fillCarousel(containerId, movies) {
+export const fillCarousel = async (containerId, movies) => {
     const container = document.getElementById(containerId);
     container.innerHTML = '';
     if (container && movies) {
@@ -26,26 +28,15 @@ export async function fillCarousel(containerId, movies) {
         });
     }
 }
-/**
- * soluciona el problema de navegación entre detalle y main, asegurando que al volver del detalle se muestre el estado correcto del main, sin recargar la página.   
-* Limpia el estado visual del Main: elimina detalles abiertos
- * y asegura que las secciones principales sean visibles.
- */
-export function resetMainContext() {
-    const mainElement = document.querySelector('main');
-    if (!mainElement) return;
 
-    // 1. Eliminamos el detalle si existe
-    const openDetail = mainElement.querySelector('.movie-details');
-    if (openDetail) {
-        openDetail.remove();
-    }
+export const getHistorialMoviesDetails = async () => {
+    const historial = readHistory();
+    const movies = await Promise.all(
+        historial.map(hist => getMovieDetails(hist.id))
+    );
 
-    // 2. Volvemos a mostrar todas las secciones originales (Populares, Favoritos, etc.)
-    Array.from(mainElement.children).forEach(child => {
-        // No mostramos la sección de búsqueda aquí, eso lo decide el buscador
-        if (!child.classList.contains('search-result-section')) {
-            child.style.display = 'block';
-        }
-    });
-}
+    return movies.map((movie, index) => ({
+        ...movie,
+        ...historial[index]
+    }));
+};
