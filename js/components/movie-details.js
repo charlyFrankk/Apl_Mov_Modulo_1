@@ -9,11 +9,9 @@ export const MovieDetails = async (movie) => {
     const movieCredits = await getCredits(movie.id);
 
     detailsContainer.innerHTML = `
-      <div class="movie-details__header">
-        <button id="back-button" class="close-modal-btn-floating" aria-label="Cerrar detalle">
+      <button id="back-button" class="close-modal-btn-floating" aria-label="Cerrar detalle">
             &times;
         </button>
-        </div>
         <section class="search-result-section" style="display:none;">
             <h3 class="category-title">Resultados de la busqueda</h3>
             <div id="search-result-carousel" class="movies-carousel"></div>

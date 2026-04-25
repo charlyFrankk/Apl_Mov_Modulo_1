@@ -111,11 +111,13 @@ a {
 /* ── Fila superior: logo | botones nav | usuario ── */
 .header-row-top {
     display: flex;
-    flex-direction: column;   /* logo arriba, botones abajo */
-    align-items: center;      /* centra horizontalmente */
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-subtle);
 }
+
 .logo {
     display: flex;
     align-items: center;
@@ -132,15 +134,19 @@ a {
 /* Grupo central: Historial + Contacto + Cerrar sesión */
 .others {
     display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    /* ocupa el espacio sobrante entre logo y user */
     justify-content: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;           /* por si los botones no entran en una línea */
 }
-
 
 /* Grupo derecho: Usuario  */
 .header-user {
-    display: none;             /* en mobile el nombre de usuario sobra */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
 #user-name-display {
@@ -314,11 +320,11 @@ a {
 }/* Estilo blindado para el botón de cerrar */
 /* BOTÓN DE CIERRE FLOTANTE DEFINITIVO */
 .close-modal-btn-floating {
-    position: static; /**/
-    top: 0rem !important;
-    right: 1rem !important;
-    width: 3.5rem !important;
-    height: 3.5rem !important;
+    position: fixed !important; /* Lo saca del flujo del detalle */
+    top: 25px !important;
+    right: 25px !important;
+    width: 50px !important;
+    height: 50px !important;
     
     /* Colores y forma */
     background: var(--gradient-brand) !important;
@@ -336,37 +342,14 @@ a {
     z-index: 10000 !important; /* Por encima de todo */
     box-shadow: 0 4px 15px rgba(0,0,0,0.5), var(--shadow-glow) !important;
 }
-.movie-details__header {
-    display: flex;
-    justify-content: flex-end;  /* empuja el botón a la derecha */
-    padding: 0.5rem 0.5rem 0;
-    margin-bottom: 0.5rem;
-}
+
 .close-modal-btn-floating:hover {
     transform: scale(1.1) rotate(90deg);
 }
 
 /* IMPORTANTE: Liberar el contenedor padre */
 .movie-details {
-    position: relative; 
-}
-
-.movies-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    padding: 1rem 0;
-}
-// uso especifidad para que solo afecte al grid de resultados de búsqueda, no a otros posibles grids
-#search-result-carousel.movies-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    padding: 1rem 0;
-}
-
-#search-result-carousel.movies-grid .movie-card {
-    width: 100%;   /* solo afecta cards dentro de este grid específico */
+    position: static !important; 
 }
 /* ============================================================
    MAIN
