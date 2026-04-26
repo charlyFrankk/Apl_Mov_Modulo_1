@@ -1,7 +1,7 @@
 import { searchMovies, searchMoviesByGenre } from "../application/movie-service.js";
 import { storage, readHistory } from "../application/storage-handler.js";
 import { createMovieCard } from "./movie-card.js";
-import { fillCarousel, getHistorialMoviesDetails } from "../application/helpers.js";
+import { fillCarousel,fillGrid, getHistorialMoviesDetails } from "../application/helpers.js";
 import { getMovieDetails } from "../application/movie-service.js";
 
 export const Header = () => {
@@ -63,7 +63,7 @@ export const Header = () => {
             hint.textContent = ` - "${category}"`;
             searchResultSection.style.display = 'block';
             const movies = await searchMoviesByGenre(category);
-            fillCarousel('search-result-carousel', movies);
+            fillGrid('search-result-carousel', movies);
         }
     });
 
@@ -91,7 +91,7 @@ export const Header = () => {
             hint.textContent = ` - "${query}"`;
             searchResultSection.style.display = 'block';
             const movies = await searchMovies(query);
-            fillCarousel('search-result-carousel', movies);
+            fillGrid('search-result-carousel', movies);
         }
     });
 

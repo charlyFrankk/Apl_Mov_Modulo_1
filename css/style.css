@@ -489,6 +489,17 @@ a {
     display: flex;
     flex-direction: column;
 }
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    padding: 1rem 0;
+}
+
+#search-result-carousel.movies-grid .movie-card {
+    width: 100%;
+}
+
 
 /* ============================================================
    MOVIE DETAILS
@@ -970,6 +981,10 @@ a {
 
     #login-form h2 {
         font-size: 2.4rem;
+    }
+    //en tablet, el resultado de búsqueda se muestra en grid de 3 columnas en vez de carrusel
+    .movies-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
