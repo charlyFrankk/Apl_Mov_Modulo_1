@@ -46,3 +46,17 @@ export const searchMoviesByGenre = async (genre, page = 1) => {
   const moviesByGenre = await fetchFromTMDB("/discover/movie", `?with_genres=${genreData.id}&language=es&page=${page}`);
   return moviesByGenre ? moviesByGenre.results : null;
 };
+export const searchMoviesWithMeta = async (query, page = 1) => {
+    const data = await fetchFromTMDB("/search/movie",
+        `?language=es-ES&query=${encodeURIComponent(query)}&page=${page}`);
+    return data ? { movies: data.results, totalPages: data.total_pages } : { movies: [], totalPages: 1 };
+};
+
+export const searchByGenreWithMeta = async (genre, page = 1) => {
+    const genres = await getGenres();
+    const genreData = genres?.find(g => g.name.toLowerCase() === genre.toLowerCase());
+    if (!genreData) return { movies: [], totalPages: 1 };
+    const data = await fetchFromTMDB("/discover/movie",
+        `?with_genres=${genreData.id}&language=es&page=${page}`);
+    return data ? { movies: data.results, totalPages: data.total_pages } : { movies: [], totalPages: 1 };
+};

@@ -337,6 +337,7 @@ a {
 .movie-details {
     position: static !important; 
 }
+
 /* ============================================================
    MAIN
    ============================================================ */
@@ -489,7 +490,42 @@ a {
     display: flex;
     flex-direction: column;
 }
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    padding: 1rem 0;
+}
 
+#search-result-carousel.movies-grid .movie-card {
+    width: 100%;
+}
+
+.search-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+#close-search-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+#close-search-btn:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
 /* ============================================================
    MOVIE DETAILS
    Mobile first: todo apilado en columna
@@ -886,6 +922,9 @@ a {
     .movie-poster img {
         max-width: 200px;
     }
+     .movies-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 /* ============================================================
@@ -971,8 +1010,51 @@ a {
     #login-form h2 {
         font-size: 2.4rem;
     }
+    //en tablet, el resultado de búsqueda se muestra en grid de 3 columnas en vez de carrusel
+    .movies-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+    
+}
+// los botones de paginacion . 
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 0 0.5rem;
+    gap: 8px;
 }
 
+.pagination button {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    border-radius: var(--radius-pill);
+    padding: 8px 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.pagination button:hover:not(:disabled) {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+    box-shadow: var(--shadow-glow);
+}
+
+.pagination button:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+#page-indicator {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
 /* ============================================================
    RESPONSIVE — Desktop  (≥ 1024px)
    ============================================================ */
@@ -982,7 +1064,7 @@ a {
     }
 
     .logo-image {
-        height: 164px;
+        height: 64px;
         border-radius: var(--radius-lg);
         cursor: pointer;
     }
@@ -1077,5 +1159,8 @@ a {
 
     .movie-details p {
         font-size: 0.92rem;
+    }
+     .movies-grid {
+        grid-template-columns: repeat(5, 1fr);
     }
 }
