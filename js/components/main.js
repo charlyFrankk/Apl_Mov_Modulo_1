@@ -6,7 +6,10 @@ export function renderMainStructure() {
     if (mainElement) {
         mainElement.innerHTML = `
             <section class="search-result-section" style="display:none;">
-                <h3 class="category-title">Resultados de la busqueda <small></small></h3>
+                <div class="search-result-header">
+                    <h3 class="category-title">Resultados de la busqueda <small></small></h3>
+                    <button id="close-search-btn" aria-label="Cerrar resultados">✕</button>
+                </div>
                 <div id="search-result-carousel" class="movies-carousel"></div>
                 <div class="pagination">
                     <button id="prev-page-btn" disabled>← Anterior</button>

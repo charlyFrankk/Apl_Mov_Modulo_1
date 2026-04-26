@@ -337,6 +337,31 @@ a {
 .movie-details {
     position: static !important; 
 }
+.search-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+#close-search-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+#close-search-btn:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
 /* ============================================================
    MAIN
    ============================================================ */
