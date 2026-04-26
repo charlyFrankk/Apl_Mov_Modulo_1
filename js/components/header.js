@@ -10,6 +10,8 @@ export let searchState = {
 };
 
 export const executeSearch = async () => {
+    // vuelvo a mostrar la paginación por si estaba oculta por el historial
+    document.querySelector('.pagination').style.display = 'flex';
     const searchResultSection = document.getElementsByClassName('search-result-section')[0];
     const hint = searchResultSection.querySelector('.category-title small');
     hint.textContent = ` - "${searchState.query}"`;
@@ -50,7 +52,7 @@ export const Header = () => {
             <div class="others">
                 <button id="historial-button">Historial</button>
                 <button id="contact-button">Contacto</button>
-                <button id="logout-button">Cerrar sesión</button>
+                
             </div>
             <div class="header-user">
                 <div id="user-name-display"><span id="user-name">${userName}</span></div>
@@ -97,6 +99,8 @@ export const Header = () => {
             categoryTitle.textContent = "Historial de búsquedas";
             categoryTitle.appendChild(document.createElement('small')).textContent = '';
             searchResultSection.style.display = 'block';
+            // ocultamos la paginación porque el historial no tiene paginación
+            document.querySelector('.pagination').style.display = 'none';
             const moviesDetails = await getHistorialMoviesDetails();
             fillCarousel('search-result-carousel', moviesDetails);
         }

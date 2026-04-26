@@ -337,31 +337,7 @@ a {
 .movie-details {
     position: static !important; 
 }
-.search-result-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-}
 
-#close-search-btn {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-secondary);
-    border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    transition: var(--transition);
-}
-
-#close-search-btn:hover {
-    border-color: var(--accent-red);
-    color: var(--accent-red);
-}
 /* ============================================================
    MAIN
    ============================================================ */
@@ -525,7 +501,31 @@ a {
     width: 100%;
 }
 
+.search-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
 
+#close-search-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+#close-search-btn:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
 /* ============================================================
    MOVIE DETAILS
    Mobile first: todo apilado en columna
@@ -1012,7 +1012,8 @@ a {
     }
     //en tablet, el resultado de búsqueda se muestra en grid de 3 columnas en vez de carrusel
     .movies-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
     }
     
 }
@@ -1063,7 +1064,7 @@ a {
     }
 
     .logo-image {
-        height: 164px;
+        height: 64px;
         border-radius: var(--radius-lg);
         cursor: pointer;
     }
