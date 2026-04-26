@@ -897,6 +897,9 @@ a {
     .movie-poster img {
         max-width: 200px;
     }
+     .movies-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 /* ============================================================
@@ -984,10 +987,48 @@ a {
     }
     //en tablet, el resultado de búsqueda se muestra en grid de 3 columnas en vez de carrusel
     .movies-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
+    
+}
+// los botones de paginacion . 
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 0 0.5rem;
+    gap: 8px;
 }
 
+.pagination button {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    border-radius: var(--radius-pill);
+    padding: 8px 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.pagination button:hover:not(:disabled) {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+    box-shadow: var(--shadow-glow);
+}
+
+.pagination button:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+#page-indicator {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
 /* ============================================================
    RESPONSIVE — Desktop  (≥ 1024px)
    ============================================================ */
@@ -1092,5 +1133,8 @@ a {
 
     .movie-details p {
         font-size: 0.92rem;
+    }
+     .movies-grid {
+        grid-template-columns: repeat(5, 1fr);
     }
 }

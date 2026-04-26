@@ -10,6 +10,11 @@ export function renderMainStructure() {
             <section class="search-result-section" style="display:none;">
                 <h3 class="category-title">Resultados de la busqueda <small></small></h3>
                 <div id="search-result-carousel" class="movies-carousel"></div>
+                <div class="pagination">
+                    <button id="prev-page-btn" disabled>← Anterior</button>
+                    <span id="page-indicator">Página 1</span>
+                    <button id="next-page-btn">Siguiente →</button>
+                </div>
             </section>
             <section class="movies-section">
                 <h3 class="category-title">Mis Peliculas Favoritas</h3>
@@ -29,7 +34,13 @@ export function renderMainStructure() {
         console.log("Estructura de carrusel inyectada correctamente.");
     }
 } 
-
+    // botones de paginación
+    document.getElementById('next-page-btn').addEventListener('click', async () => {
+        if (searchState.currentPage < searchState.totalPages) {
+            searchState.currentPage++;
+            await executeSearch();
+        }
+    });
 export const Main = async () => {
     renderMainStructure();
     // 2.  la data real de Charly (paralelo para más velocidad Promise, tengo que ver bien como maneja el sincronismo la promesa

@@ -1,11 +1,27 @@
-import { Header } from './components/header.js';
+import { Header, executeSearch, searchState, updatePagination } from './components/header.js';
 import { Main } from './components/main.js';
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
 
     Header();
-    Main();
+    await Main();
 
+    // botones de paginación — acá el DOM ya está listo
+    document.getElementById('next-page-btn').addEventListener('click', async () => {
+        if (searchState.currentPage < searchState.totalPages) {
+            searchState.currentPage++;
+            await executeSearch();
+        }
+    });
+
+    document.getElementById('prev-page-btn').addEventListener('click', async () => {
+        if (searchState.currentPage > 1) {
+            searchState.currentPage--;
+            await executeSearch();
+        }
+    });
+
+    // modal detalle
     const overlay = document.getElementById('movie-modal-overlay');
     document.getElementById('modal-close-btn').addEventListener('click', closeModal);
     overlay.addEventListener('click', e => {
@@ -21,5 +37,3 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 });
-
-
