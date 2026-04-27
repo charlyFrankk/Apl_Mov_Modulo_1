@@ -10,6 +10,7 @@ export const searchState = {
     currentPage: 1,
     totalPages: 1
 };
+const invalidChars = /[<>{}[\]\\\/;`=*]/; //
 
 // Actualiza el título sin depender de elementos hijo
 const setResultTitle = (title) => {
@@ -26,6 +27,8 @@ const setCarouselMode = () => {
 };
 
 export const executeSearch = async () => {
+    const noHistory = document.getElementById('no-search-history');
+    if (noHistory) noHistory.innerHTML = '';  // limpia mensaje de "no hay historial" al hacer una búsqueda nueva
     const pagination = document.querySelector('.pagination');
     if (pagination) pagination.style.display = 'flex';
 
@@ -85,6 +88,7 @@ export const Header = () => {
                 <input type="text" id="search-input" placeholder="Escribe algo para buscar...">
                 <button id="search-button">Buscar</button>
             </div>
+            <span id="search-error" class="search-error"></span>
         </section>
         <section class="fast-search-buttons-wrapper">
         <div class="fast-search-buttons">
@@ -143,10 +147,45 @@ export const Header = () => {
         }
     });
 
-    // Búsqueda por texto — botón
+    // función de validación del search
+    const validateSearch = (query) => {
+        const searchError = document.getElementById('search-error');
+  
+        
+        if (!query) {
+            searchError.textContent = 'Por favor ingresá un término de búsqueda.';
+            return false;
+        }
+        if (query.length < 2) {
+            searchError.textContent = 'La búsqueda debe tener al menos 2 caracteres.';
+            return false;
+        }
+        const invalidChars = /[<>{}[\]\\\/;`=]/;
+        if (invalidChars.test(query)) {
+            searchError.textContent = 'La búsqueda contiene caracteres no permitidos.';
+            return false;
+        }
+        searchError.textContent = '';
+        return true;
+    };
+
+    // búsqueda por texto — botón
     headerContainer.querySelector('#search-button').addEventListener('click', async () => {
         const query = headerContainer.querySelector('#search-input').value.trim();
-        if (query !== '') {
+        if (!validateSearch(query)) return;
+        searchState.query = query;
+        searchState.type = 'text';
+        searchState.currentPage = 1;
+        searchState.totalPages = 1;
+        await executeSearch();
+    });
+
+
+    // búsqueda por texto — Enter
+    headerContainer.querySelector('#search-input').addEventListener('keydown', async (e) => {
+        if (e.key === 'Enter') {
+            const query = e.target.value.trim();
+            if (!validateSearch(query)) return;
             searchState.query = query;
             searchState.type = 'text';
             searchState.currentPage = 1;
@@ -155,20 +194,10 @@ export const Header = () => {
         }
     });
 
-    // Búsqueda por texto — Enter
-    headerContainer.querySelector('#search-input').addEventListener('keydown', async (e) => {
-        if (e.key === 'Enter') {
-            const query = e.target.value.trim();
-            if (query !== '') {
-                searchState.query = query;
-                searchState.type = 'text';
-                searchState.currentPage = 1;
-                searchState.totalPages = 1;
-                await executeSearch();
-            }
-        }
+    // limpiar error mientras escribe
+    headerContainer.querySelector('#search-input').addEventListener('input', () => {
+        document.getElementById('search-error').textContent = '';
     });
-
     headerContainer.querySelector('#logo')?.addEventListener('click', () => location.reload());
 
     headerContainer.querySelector('#logout-button')?.addEventListener('click', () => {

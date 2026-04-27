@@ -88,6 +88,10 @@ export const fillGrid = async (containerId, movies) => {
     container.innerHTML = '';
     container.classList.remove('movies-carousel');
     container.classList.add('movies-grid');
+    if (!movies || movies.length === 0) {
+        container.innerHTML = '<p class="empty-message">No se encontraron resultados para tu búsqueda.</p>';
+        return;
+    }
 
     if (movies) {
         movies.forEach(movie => {

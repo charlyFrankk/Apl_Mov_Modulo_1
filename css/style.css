@@ -126,11 +126,9 @@ a {
 }
 
 .others {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: 1;
-    justify-content: center;
+   display: flex;
+    align-items: center;  
+    gap: 0.5rem;
 }
 
 .header-user {
@@ -202,7 +200,19 @@ a {
     padding: 8px 0;
     border-bottom: 1px solid var(--border-subtle);
 }
-
+.search-error {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--accent-red);
+    min-height: 1em;
+    padding: 4px 2px 0;
+}
+.empty-message {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    padding: 20px 0;
+    grid-column: 1 / -1;  /* ocupa todo el ancho del grid */
+}
 .section-title {
     font-family: var(--font-display);
     font-size: 1.4rem;
@@ -1008,7 +1018,6 @@ a {
         width: 150px;
     }
 
-    /* Modal tablet: dialog centrado */
     .movie-modal-overlay {
         align-items: center;
         padding: 24px;
@@ -1026,7 +1035,6 @@ a {
         display: none;
     }
 
-    /* Details tablet: grid 2 col, título arriba ancho completo */
     .movie-details {
         display: grid;
         grid-template-columns: 180px 1fr;
@@ -1074,6 +1082,31 @@ a {
 
     #login-form h2 {
         font-size: 2.4rem;
+    }
+
+    /* Contacto */
+    .contact-overlay {
+        align-items: center;
+        padding: 24px;
+    }
+
+    .contact-modal {
+        border-radius: var(--radius-lg);
+        max-width: 640px;
+        max-height: 85svh;
+        padding: 36px 32px 40px;
+    }
+
+    #contact-map {
+        height: 280px;
+        margin-bottom: 0;
+    }
+
+    .contact-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: start;
     }
 }
 
@@ -1310,34 +1343,6 @@ a {
     margin: 0;
 }
 
-@media (min-width: 768px) {
-    .contact-overlay {
-        align-items: center;
-        padding: 24px;
-    }
-
-    .contact-modal {
-        border-radius: var(--radius-lg);
-        max-width: 640px;
-        max-height: 85svh;
-        padding: 36px 32px 40px;
-    }
-
-    #contact-map {
-        height: 280px;
-    }
-
-    .contact-body {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        align-items: start;
-    }
-
-    #contact-map {
-        margin-bottom: 0;
-    }
-}
 
 /* ============================================================
    FORMULARIO FAVORITOS
