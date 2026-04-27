@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     Header();
     await Main();
-    // botones de paginación — acá el DOM ya está listo
+    // botones de paginación
     document.getElementById('next-page-btn').addEventListener('click', async () => {
         if (searchState.currentPage < searchState.totalPages) {
             searchState.currentPage++;
@@ -36,6 +36,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
 
     function closeModal() {
+        if(document.querySelector('.search-result-section').style.display === 'block') {
+            document.querySelector('#historial-button').click();
+        }
         overlay.classList.remove('is-open');
         document.body.style.overflow = '';
     }

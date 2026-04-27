@@ -2,8 +2,36 @@ import { createMovieCard } from "../components/movie-card.js";
 import { getMovieDetails } from "./movie-service.js";
 import { readHistory, getMoviesFav } from "./storage-handler.js";
 
-export const validateInputs = () => {
+export const validateInputs = (nameInput, emailInput, charCount, errName, errEmail, errMsg) => {
+    // Nombre es requerido
+    if (!nameInput.value.trim()) {
+        errName.textContent = 'El nombre es requerido.';
+        return false;
+    }
 
+    // Regex: solo letras, espacios y apostrofe
+    const nameRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ' ]+$/;
+    if (!nameRegex.test(nameInput.value.trim())) {
+        errName.textContent = 'El nombre solo puede contener letras, espacios y apóstrofe.';
+        return false;
+    }
+
+    // Validar email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailInput.value.trim()) {
+        errEmail.textContent = 'El correo es requerido.';
+        return false;
+    } else if (!emailRegex.test(emailInput.value.trim())) {
+        errEmail.textContent = 'Formato de correo inválido.';
+        return false;
+    }
+
+    if (charCount > 200) {
+        errMsg.textContent = 'El mensaje no puede exceder los 200 caracteres.';
+        return false;
+    }
+
+    return true;
 };
 
 export const fillCarousel = async (containerId, movies) => {
@@ -43,15 +71,15 @@ export const getHistorialMoviesDetails = async () => {
 
 
 export const getFavoriteMoviesDetails = async () => {
-  const favorites = getMoviesFav();
-  const movies = await Promise.all(
-    favorites.map(fav => getMovieDetails(fav.id))
-  );
+    const favorites = getMoviesFav();
+    const movies = await Promise.all(
+        favorites.map(fav => getMovieDetails(fav.id))
+    );
 
-  return movies.map((movie, index) => ({
-    ...movie,
-    ...favorites[index]
-  }));
+    return movies.map((movie, index) => ({
+        ...movie,
+        ...favorites[index]
+    }));
 };
 
 export const fillGrid = async (containerId, movies) => {
