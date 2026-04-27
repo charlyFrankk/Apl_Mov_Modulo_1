@@ -1,2 +1,2 @@
-export const API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmMWQyNzY5ZjdiZDY0OGQ0M2NiYWUxY2UzNzRiNzg4MyIsIm5iZiI6MTc3NjE4MTI4OS40MDYwMDAxLCJzdWIiOiI2OWRlNjAyOTQ3NWE1MjU5MGZkOTNmODMiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.o_4WESux-Jp_k9GSr965HtW6qePYqmFwpXs2GDkx300"; // API key de TMDB
+export const API_KEY = ""; // API key de TMDB
 export const BASE_URL = "https://api.themoviedb.org/3";
