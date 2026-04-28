@@ -405,7 +405,7 @@ a {
 /* ── Movies grid (resultados de búsqueda) ── */
 .movies-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 }
 
@@ -987,6 +987,9 @@ a {
     .section-title {
         font-size: 1.8rem;
     }
+    .movies-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 
     .movie-card {
         width: 130px;
@@ -1108,6 +1111,9 @@ a {
         gap: 20px;
         align-items: start;
     }
+    .movies-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 /* ============================================================
@@ -1214,6 +1220,9 @@ a {
 
     .movie-details p {
         font-size: 0.92rem;
+    }
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     }
 }
 
